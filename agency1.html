@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora | Digital Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" zrel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --accent: #00D2FF;
+            --text: #1E1E2F;
+            --bg-lavender: #F5F0FF;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1) 0%, rgba(0, 210, 255, 0.1) 100%);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(108, 92, 231, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0); }
+        }
+        
+        .testimonial-slider {
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(108, 92, 231, 0.1), 0 10px 10px -5px rgba(108, 92, 231, 0.04);
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .loading-logo {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-logo">NX</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white bg-opacity-90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold gradient-text">Nexora</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="#home" class="text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="#services" class="text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+                        <a href="#work" class="text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Our Work</a>
+                        <a href="#contact" class="bg-[#6C5CE7] text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-purple-700 transition-colors">Get Started</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-purple-600 focus:outline-none">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50">About</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50">Services</a>
+                <a href="#work" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50">Our Work</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-[#6C5CE7] hover:bg-purple-700">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg pt-32 pb-20 md:pt-40 md:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="mb-12 lg:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Build Bold. <span class="gradient-text">Sell Smart.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-lg">
+                        Premium Shopify stores, powered by Nexora. We create high-converting eCommerce experiences that drive sales and build brands.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="bg-[#6C5CE7] hover:bg-purple-700 text-white px-8 py-4 rounded-full font-medium transition-colors shadow-lg hover:shadow-xl">
+                            Get Started
+                        </a>
+                        <a href="#services" class="border-2 border-[#6C5CE7] text-[#6C5CE7] hover:bg-[#F5F0FF] px-8 py-4 rounded-full font-medium transition-colors">
+                            Explore Services
+                        </a>
+                    </div>
+                </div>
+                <div class="relative" data-aos="fade-left">
+                    <div class="relative mx-auto max-w-md">
+                        <img src="971.jpg" alt="Shopify Store Example" class="rounded-2xl shadow-2xl floating">
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-[#00D2FF] rounded-2xl opacity-20 -z-10"></div>
+                        <div class="absolute -top-6 -right-6 w-32 h-32 bg-[#6C5CE7] rounded-2xl opacity-20 -z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-[#F5F0FF]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Who We Are</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-[#6C5CE7] to-[#00D2FF] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    Nexora is a digital-first Shopify agency focused on creating beautiful, high-converting eCommerce experiences. We combine cutting-edge design with data-driven strategies to help brands stand out and sell more.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-600">We optimize every store for speed because slow sites lose customers. Expect 90+ PageSpeed scores.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Conversion Focused</h3>
+                    <p class="text-gray-600">Every design decision is backed by data to maximize your store's conversion rate.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-headset text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Dedicated Support</h3>
+                    <p class="text-gray-600">Your success is our priority. Get direct access to our team whenever you need assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Services</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-[#6C5CE7] to-[#00D2FF] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    Comprehensive Shopify solutions tailored to your business needs. From setup to scaling, we've got you covered.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white p-8 rounded-2xl shadow-md border border-gray-100 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-store text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Shopify Store Setup</h3>
+                    <p class="text-gray-600 mb-4">Professional setup of your Shopify store with all essential features configured for success.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Domain Setup</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Payment Gateways</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Tax Configuration</span>
+                    </div>
+                </div>
+                <div class="service-card bg-white p-8 rounded-2xl shadow-md border border-gray-100 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Custom Theme Development</h3>
+                    <p class="text-gray-600 mb-4">Bespoke Shopify themes designed to reflect your brand and convert visitors into customers.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Mobile-First</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Custom Features</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Brand Alignment</span>
+                    </div>
+                </div>
+                <div class="service-card bg-white p-8 rounded-2xl shadow-md border border-gray-100 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-funnel-dollar text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Conversion Funnels</h3>
+                    <p class="text-gray-600 mb-4">Optimized sales funnels that guide customers seamlessly from discovery to purchase.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Upsell Flows</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Checkout Optimization</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">A/B Testing</span>
+                    </div>
+                </div>
+                <div class="service-card bg-white p-8 rounded-2xl shadow-md border border-gray-100 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-search text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">SEO Optimization</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive SEO strategies to improve your store's visibility and organic traffic.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Keyword Research</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">On-Page SEO</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Content Strategy</span>
+                    </div>
+                </div>
+                <div class="service-card bg-white p-8 rounded-2xl shadow-md border border-gray-100 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tachometer-alt text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Performance Optimization</h3>
+                    <p class="text-gray-600 mb-4">Speed enhancements and technical optimizations to boost your store's performance.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Image Optimization</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Code Minification</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Lazy Loading</span>
+                    </div>
+                </div>
+                <div class="service-card bg-white p-8 rounded-2xl shadow-md border border-gray-100 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-[#F5F0FF] rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-2xl text-[#6C5CE7]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ongoing Maintenance</h3>
+                    <p class="text-gray-600 mb-4">Regular updates, backups, and monitoring to keep your store running smoothly.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Security Updates</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">Monthly Reports</span>
+                        <span class="text-xs bg-[#F5F0FF] text-[#6C5CE7] px-3 py-1 rounded-full">24/7 Monitoring</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Work Section -->
+    <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 bg-[#F5F0FF]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Work</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-[#6C5CE7] to-[#00D2FF] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    Explore some of our recent Shopify projects that helped brands elevate their online presence and sales.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="overflow-hidden rounded-2xl shadow-lg group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="LOGO.jpeg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-1">Fizel Jewellery</h3>
+                                <p class="text-gray-200">+76% conversion rate increase</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-lg group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="only font.png" alt="Project 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-1">Drip Arc</h3>
+                                <p class="text-gray-200">A thrift clothing store</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-lg group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="Gs.png" alt="Project 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-1">GulSiyar Fragnances</h3>
+                                <p class="text-gray-200"> A Scent store </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!--             
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <h3 class="text-xl font-semibold mb-6">Trusted by innovative brands</h3>
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70">
+                    <img src="https://via.placeholder.com/120x60?text=Brand+1" alt="Brand 1" class="h-8 md:h-10 w-auto">
+                    <img src="https://via.placeholder.com/120x60?text=Brand+2" alt="Brand 2" class="h-8 md:h-10 w-auto">
+                    <img src="https://via.placeholder.com/120x60?text=Brand+3" alt="Brand 3" class="h-8 md:h-10 w-auto">
+                    <img src="https://via.placeholder.com/120x60?text=Brand+4" alt="Brand 4" class="h-8 md:h-10 w-auto">
+                    <img src="https://via.placeholder.com/120x60?text=Brand+5" alt="Brand 5" class="h-8 md:h-10 w-auto">
+                </div>
+            </div>
+        </div> -->
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">What Our Clients Say</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-[#6C5CE7] to-[#00D2FF] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    Don't just take our word for it. Here's what our clients have to say about working with Nexora.
+                </p>
+            </div>
+            <div class="relative overflow-hidden">
+                <div id="testimonialSlider" class="testimonial-slider flex transition-transform duration-500">
+                    <div class="min-w-full px-4">
+                        <div class="bg-[#F5F0FF] p-8 md:p-12 rounded-3xl" data-aos="fade-up">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                                    <img src="https://randomuser.me/api/portraits/Man/43.jpg" alt="Sarah Johnson" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Hasnain Mushtaq </h4>
+                                    <p class="text-sm text-gray-600">Founder, Fizel Jewellery</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-6">
+                                "Working with Nexora transformed our eCommerce business. Our conversion rate increased by 87% within the first month of launching our new Shopify store. Their attention to detail and understanding of our brand was exceptional."
+                            </p>
+                            <div class="flex">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-w-full px-4">
+                        <div class="bg-[#F5F0FF] p-8 md:p-12 rounded-3xl">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                                    <img src="edited.jpg" alt="Mubasher" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Mubashir Khan</h4>
+                                    <p class="text-sm text-gray-600">Founder, Drip arc</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-6">
+                                "Nexora took our Shopify store from average to outstanding. Their team understood our vision immediately and delivered beyond our expectations. The store loads incredibly fast and the checkout process is seamless - our customers love it."
+                            </p>
+                            <div class="flex">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-w-full px-4">
+                        <div class="bg-[#F5F0FF] p-8 md:p-12 rounded-3xl">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Emma Rodriguez" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Syed Ubaid</h4>
+                                    <p class="text-sm text-gray-600">CFO, GulSiyar</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-6">
+                                "The Nexora team are true Shopify experts. They helped us optimize every aspect of our store, resulting in a 312% increase in mobile conversions. Their ongoing support has been invaluable as we continue to scale our business."
+                            </p>
+                            <div class="flex">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-[#6C5CE7] opacity-30 focus:outline-none" data-index="0"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-[#6C5CE7] opacity-30 focus:outline-none" data-index="1"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-[#6C5CE7] opacity-30 focus:outline-none" data-index="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#F5F0FF] to-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="mb-12 lg:mb-0" data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Elevate Your Shopify Store?</h2>
+                    <p class="text-gray-600 mb-8 max-w-lg">
+                        Let's discuss how we can help grow your eCommerce business. Fill out the form and we'll get back to you within 24 hours.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-[#6C5CE7] bg-opacity-10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone-alt text-[#6C5CE7]"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Call Us</h3>
+                                <p class="text-gray-600">+92 3128686476</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-[#6C5CE7] bg-opacity-10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-[#6C5CE7]"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Email Us</h3>
+                                <p class="text-gray-600">r4rehan911@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-[#6C5CE7] bg-opacity-10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-[#6C5CE7]"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Visit Us</h3>
+                                <p class="text-gray-600">Baldia Town , Karachi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-left">
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#6C5CE7] focus:border-[#6C5CE7] outline-none transition">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#6C5CE7] focus:border-[#6C5CE7] outline-none transition">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Your Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#6C5CE7] focus:border-[#6C5CE7] outline-none transition"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-[#6C5CE7] hover:bg-purple-700 text-white font-medium py-3 px-6 rounded-lg transition-colors shadow-md hover:shadow-lg flex items-center justify-center">
+                                <span id="submitText">Send Message</span>
+                                <svg id="submitSpinner" class="hidden ml-2 h-5 w-5 text-white animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="formSuccess" class="hidden p-4 bg-green-50 text-green-700 rounded-lg">
+                            <i class="fas fa-check-circle mr-2"></i> Thank you! Your message has been sent. We'll get back to you soon.
+                        </div>
+                        <div id="formError" class="hidden p-4 bg-red-50 text-red-700 rounded-lg">
+                            <i class="fas fa-exclamation-circle mr-2"></i> There was an error sending your message. Please try again later.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1E1E2F] text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-bold gradient-text mb-4">Nexora</h3>
+                    <p class="text-gray-400 mb-4">
+                        Premium Shopify solutions for ambitious brands.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Shopify Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Theme Customization</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Conversion Optimization</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">SEO Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">UI/UX</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Our Work</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Case Studies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">
+                    &copy; 2023 Nexora. All rights reserved.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp CTA -->
+    <a href="https://wa.me/+92 3128686476" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow z-50">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 left-6 w-12 h-12 bg-[#6C5CE7] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all opacity-0 invisible z-50">
+        <i class="fas fa-arrow-up text-white"></i>
+    </button>
+
+    <script>
+        // Initialize AOS animations
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                offset: 100
+            });
+            
+            // Hide loading screen
+            setTimeout(function() {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Testimonial slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-slider > div');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        
+        function showTestimonial(index) {
+            const slider = document.getElementById('testimonialSlider');
+            slider.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('opacity-30');
+                    dot.classList.add('opacity-100');
+                } else {
+                    dot.classList.add('opacity-30');
+                    dot.classList.remove('opacity-100');
+                }
+            });
+            
+            currentTestimonial = index;
+        }
+        
+        // Initialize dots
+        dots[0].classList.remove('opacity-30');
+        dots[0].classList.add('opacity-100');
+        
+        // Dot click events
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                showTestimonial(index);
+            });
+        });
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submitText');
+            const submitSpinner = document.getElementById('submitSpinner');
+            const formSuccess = document.getElementById('formSuccess');
+            const formError = document.getElementById('formError');
+            
+            // Show loading state
+            submitText.textContent = 'Sending...';
+            submitSpinner.classList.remove('hidden');
+            submitButton.disabled = true;
+            
+            // Hide any previous messages
+            formSuccess.classList.add('hidden');
+            formError.classList.add('hidden');
+            
+            // Simulate form submission (in a real app, you would use fetch/axios to send to your backend)
+            setTimeout(function() {
+                // Show success message (in a real app, this would be after successful API response)
+                submitText.textContent = 'Send Message';
+                submitSpinner.classList.add('hidden');
+                submitButton.disabled = false;
+                formSuccess.classList.remove('hidden');
+                form.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(function() {
+                    formSuccess.classList.add('hidden');
+                }, 5000);
+                
+                // In case of error, you would do:
+                // formError.classList.remove('hidden');
+                // setTimeout(function() { formError.classList.add('hidden'); }, 5000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
